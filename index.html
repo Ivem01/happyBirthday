@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Happy Birthday, Ako Pyae Phyo!</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Pacifico&display=swap">
+
+  <style>
+    /* ---------- Base ---------- */
+    :root {
+      --card: #fffaf2;
+      --ink: #4a2a5e;
+      --accent: #ff5c9a;
+      --sun: #ffb62e;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: #fff3f6;
+      background:
+        radial-gradient(ellipse at 50% 30%, #49334f 0%, transparent 60%),
+        linear-gradient(160deg, #171525, #211b32, #302238);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    main {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px 80px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .scene {
+      display: none;
+      width: 100%;
+      max-width: 440px;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .scene.on {
+      display: flex;
+    }
+
+    /* ---------- Stars ---------- */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle 3s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.15; }
+      to   { opacity: 0.9; }
+    }
+
+    /* ---------- Calendar ---------- */
+    .cal {
+      color: var(--ink);
+      background: var(--card);
+      border-radius: 22px;
+      width: 100%;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      transform-origin: 50% 0;
+      animation:
+        drop 1.6s cubic-bezier(0.2, 0.9, 0.3, 1) both,
+        swing 3.2s 1.6s ease-in-out infinite;
+    }
+
+    @keyframes drop {
+      0%   { transform: translateY(-130vh) rotate(-8deg); }
+      55%  { transform: translateY(0) rotate(3deg); }
+      72%  { transform: translateY(-34px) rotate(-1.5deg); }
+      88%  { transform: translateY(0) rotate(0.6deg); }
+      100% { transform: translateY(0) rotate(0); }
+    }
+
+    @keyframes swing {
+      0%, 100% { transform: rotate(-0.8deg); }
+      50%      { transform: rotate(0.8deg); }
+    }
+
+    .cal-head {
+      background: var(--accent);
+      color: #fff;
+      padding: 14px 10px 12px;
+      font-size: 1.7rem;
+      font-weight: 700;
+      position: relative;
+    }
+
+    /* the two "binder holes" */
+    .cal-head:before,
+    .cal-head:after {
+      content: "";
+      position: absolute;
+      top: 8px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--card);
+      box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .cal-head:before { left: 22px; }
+    .cal-head:after  { right: 22px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      padding: 12px 12px 16px;
+    }
+
+    .grid b {
+      font-size: 0.95rem;
+      opacity: 0.6;
+    }
+
+    .grid span {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      font-weight: 600;
+      position: relative;
+    }
+
+    /* the 29th */
+    .grid span.bd {
+      color: #fff;
+      background: var(--sun);
+      animation: pop 0.7s 1.9s cubic-bezier(0.3, 1.8, 0.5, 1) both;
+    }
+
+    .grid span.bd:after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border: 3px dashed var(--accent);
+      border-radius: 50%;
+      animation: spin 8s linear infinite;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0); }
+      to   { transform: scale(1.15); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .ask {
+      margin: 22px 0 14px;
+      font-family: 'Pacifico', cursive;
+      font-size: 1.5rem;
+      opacity: 0;
+      animation: fade 0.8s 2.4s forwards;
+    }
+
+    .btns {
+      width: 100%;
+      opacity: 0;
+      animation: fade 0.8s 2.8s forwards;
+    }
+
+    @keyframes fade {
+      to { opacity: 1; }
+    }
+
+    /* ---------- Buttons ---------- */
+    button {
+      font: inherit;
+      font-weight: 700;
+      font-size: 1.3rem;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 24px;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.15s;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    button:focus-visible {
+      outline: 3px solid #6ab7ff;
+      outline-offset: 3px;
+    }
+
+    .go {
+      background: linear-gradient(90deg, var(--accent), #ff8a4c);
+      box-shadow: 0 8px 20px rgba(255, 92, 154, 0.45);
+    }
+
+    #again {
+      margin-top: 18px;
+      font-size: 1.2rem;
+    }
+
+    .mute {
+      position: fixed;
+      right: 14px;
+      top: calc(env(safe-area-inset-top, 0px) + 12px);
+      z-index: 5;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      font-size: 1.3rem;
+    }
+
+    /* ---------- Birthday scene ---------- */
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-weight: 400;
+      font-size: clamp(2.2rem, 11vw, 3.4rem);
+      margin: 10px 0 0;
+      line-height: 1.25;
+      padding: 0 0.1em 0.12em;
+      background: linear-gradient(90deg, #ffe9a8, #ffc4de, #d9ecff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 14px rgba(255, 170, 210, 0.5));
+    }
+
+    .name {
+      font-family: 'Pacifico', cursive;
+      font-weight: 400;
+      font-size: clamp(1.8rem, 9vw, 2.6rem);
+      line-height: 1.35;
+      padding: 0 0.1em 0.1em;
+      margin: 4px 0 10px;
+      background: linear-gradient(90deg, #ffe9a8, #ffffff, #ffd0e6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(255, 200, 120, 0.4));
+    }
+
+    .note {
+      margin: 6px 0 0;
+      font-size: 1.5rem;
+      line-height: 1.4;
+    }
+
+    /* ---------- Candle flames ---------- */
+    .flame {
+      transform-origin: 50% 100%;
+      animation: flick 0.35s infinite alternate;
+    }
+
+    @keyframes flick {
+      from { transform: scale(1, 1) rotate(-3deg); }
+      to   { transform: scale(0.9, 1.12) rotate(3deg); }
+    }
+
+    /* ---------- Balloons + confetti ---------- */
+    .balloons {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .balloons i {
+      position: absolute;
+      bottom: -90px;
+      width: 46px;
+      height: 58px;
+      border-radius: 50% 50% 48% 48%;
+      animation: rise linear infinite;
+      opacity: 0.85;
+    }
+
+    /* balloon string */
+    .balloons i:after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      width: 1.5px;
+      height: 40px;
+      background: currentColor;
+      opacity: 0.5;
+    }
+
+    @keyframes rise {
+      to { transform: translateY(-115vh) translateX(30px); }
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01s !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <button class="mute" id="mute" aria-label="Toggle music" hidden>🎵</button>
+  <div class="balloons" id="balloons" hidden></div>
+  <div class="stars" id="stars"></div>
+  <canvas id="c"></canvas>
+
+  <main>
+    <!-- Scene 1: calendar -->
+    <section class="scene on" id="s1">
+      <div class="cal" aria-label="November 2026 calendar">
+        <div class="cal-head">November 2026</div>
+        <div class="grid" id="grid"></div>
+      </div>
+      <div class="ask">Ako Pyae Phyo, it’s your day!</div>
+      <div class="btns">
+        <button class="go" id="party">🎉 Let’s celebrate!</button>
+      </div>
+    </section>
+
+    <!-- Scene 2: celebration -->
+    <section class="scene" id="s2">
+      <h1>Happy Birthday!</h1>
+      <div class="name">Ako Pyae Phyo</div>
+
+      <svg viewBox="0 0 220 190" width="260" role="img" aria-label="Birthday cake with candles">
+        <!-- flames -->
+        <g class="flame" style="transform-box: fill-box">
+          <ellipse cx="70" cy="34" rx="6" ry="11" fill="#ffb62e"/>
+        </g>
+        <g class="flame" style="transform-box: fill-box; animation-delay: 0.1s">
+          <ellipse cx="110" cy="30" rx="6" ry="11" fill="#ffb62e"/>
+        </g>
+        <g class="flame" style="transform-box: fill-box; animation-delay: 0.2s">
+          <ellipse cx="150" cy="34" rx="6" ry="11" fill="#ffb62e"/>
+        </g>
+
+        <!-- candles -->
+        <rect x="66"  y="46" width="8" height="30" rx="3" fill="#6ab7ff"/>
+        <rect x="106" y="42" width="8" height="34" rx="3" fill="#5cd6b0"/>
+        <rect x="146" y="46" width="8" height="30" rx="3" fill="#ff8ac0"/>
+
+        <!-- top layer -->
+        <rect x="40" y="76" width="140" height="42" rx="12" fill="#ff8ac0"/>
+        <path d="M40 92q12 14 24 0t24 0 24 0 24 0 24 0" fill="#fff"/>
+
+        <!-- bottom layer -->
+        <rect x="20" y="118" width="180" height="52" rx="14" fill="#ffd36b"/>
+        <path d="M20 134q15 14 30 0t30 0 30 0 30 0 30 0 30 0" fill="#fff"/>
+
+        <!-- shadow -->
+        <ellipse cx="110" cy="174" rx="104" ry="8" fill="#c27bd6" opacity="0.5"/>
+      </svg>
+
+      <p class="note">Wishing you cake, laughter, and the happiest year yet. 💖</p>
+      <button class="go" id="again" hidden>↻ Celebrate again</button>
+    </section>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const colors = ['#ff5c9a', '#ffb62e', '#5cd6b0', '#6ab7ff', '#b58cff'];
+
+    /* ---------- Build the calendar (Nov 1, 2026 is a Sunday) ---------- */
+    let calendarHTML = '';
+    for (const day of 'SMTWTFS') {
+      calendarHTML += `<b>${day}</b>`;
+    }
+    for (let d = 1; d <= 30; d++) {
+      calendarHTML += `<span${d === 29 ? ' class="bd"' : ''}>${d}</span>`;
+    }
+    $('grid').innerHTML = calendarHTML;
+
+    /* ---------- Twinkling stars ---------- */
+    for (let i = 0; i < 100; i++) {
+      const star = document.createElement('span');
+      star.className = 'star';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 4 + 's';
+      $('stars').appendChild(star);
+    }
+
+    /* ---------- Balloons ---------- */
+    for (let i = 0; i < 10; i++) {
+      const balloon = document.createElement('i');
+      const color = colors[i % 5];
+      balloon.style.left = (i * 10 + Math.random() * 6) + '%';
+      balloon.style.background = color;
+      balloon.style.color = color;
+      balloon.style.animationDuration = (9 + Math.random() * 8) + 's';
+      balloon.style.animationDelay = (-Math.random() * 12) + 's';
+      $('balloons').appendChild(balloon);
+    }
+
+    /* ---------- Music (synthesized, no audio files) ---------- */
+    let audioCtx;
+    let master;
+    let muted = false;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      // a fresh master volume each time, so replaying cuts the old music
+      if (master) master.disconnect();
+      master = audioCtx.createGain();
+      master.connect(audioCtx.destination);
+      master.gain.value = muted ? 0 : 0.7;
+      audioCtx.resume();
+    }
+
+    // play one note: frequency, start time, length, wave type, volume, fade-in
+    function playNote(freq, start, length, type, volume, attack) {
+      const osc = audioCtx.createOscillator();
+      const env = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      env.gain.setValueAtTime(0, start);
+      env.gain.linearRampToValueAtTime(volume, start + attack);
+      env.gain.exponentialRampToValueAtTime(0.001, start + length);
+      osc.connect(env);
+      env.connect(master);
+      osc.start(start);
+      osc.stop(start + length + 0.05);
+    }
+
+    // Happy Birthday: [note, beats]
+    const NOTES = { G4: 392, A4: 440, B4: 494, C5: 523, D5: 587, E5: 659, F5: 698, G5: 784 };
+    const happyTune = [
+      ['G4', 0.75], ['G4', 0.25], ['A4', 1], ['G4', 1], ['C5', 1], ['B4', 2],
+      ['G4', 0.75], ['G4', 0.25], ['A4', 1], ['G4', 1], ['D5', 1], ['C5', 2],
+      ['G4', 0.75], ['G4', 0.25], ['G5', 1], ['E5', 1], ['C5', 1], ['B4', 1], ['A4', 1],
+      ['F5', 0.75], ['F5', 0.25], ['E5', 1], ['C5', 1], ['D5', 1], ['C5', 2],
+    ];
+
+    // plays the tune once and returns how many seconds it lasts
+    function playHappy() {
+      const beat = 0.46;
+      let t = audioCtx.currentTime + 0.2;
+      for (const [name, beats] of happyTune) {
+        playNote(NOTES[name], t, beats * beat * 1.1, 'triangle', 0.28, 0.03);
+        t += beats * beat;
+      }
+      return t - audioCtx.currentTime;
+    }
+
+    $('mute').onclick = function () {
+      muted = !muted;
+      if (master) master.gain.value = muted ? 0 : 0.7;
+      this.textContent = muted ? '🔇' : '🎵';
+    };
+
+    /* ---------- Confetti ---------- */
+    const canvas = $('c');
+    const ctx = canvas.getContext('2d');
+    let pieces = [];
+    let confettiRunning = false;
+
+    function resizeCanvas() {
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+    }
+    resizeCanvas();
+    addEventListener('resize', resizeCanvas);
+
+    function burstConfetti() {
+      for (let i = 0; i < 140; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * canvas.height * 0.4,
+          vx: Math.random() * 4 - 2,
+          vy: 2 + Math.random() * 4,
+          size: 4 + Math.random() * 5,
+          color: colors[i % 5],
+          angle: Math.random() * 6,
+          spin: Math.random() * 0.2 - 0.1,
+        });
+      }
+      animateConfetti();
+    }
+
+    function animateConfetti() {
+      if (confettiRunning) return;
+      confettiRunning = true;
+
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (const p of pieces) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.angle += p.spin;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size, -p.size / 2, p.size * 2, p.size);
+          ctx.restore();
+        }
+
+        pieces = pieces.filter((p) => p.y < canvas.height + 20);
+
+        if (pieces.length) {
+          requestAnimationFrame(frame);
+        } else {
+          confettiRunning = false;
+        }
+      }
+      frame();
+    }
+
+    /* ---------- Start the party ---------- */
+    function startParty() {
+      initAudio();
+
+      $('again').hidden = true;
+      $('s1').classList.remove('on');
+      $('s2').classList.add('on');
+      $('balloons').hidden = false;
+      $('mute').hidden = false;
+
+      burstConfetti();
+      const songLength = playHappy();
+
+      // after the song, offer to play it again
+      setTimeout(() => {
+        $('again').hidden = false;
+      }, songLength * 1000);
+    }
+
+    $('party').onclick = startParty;
+    $('again').onclick = startParty;
+  </script>
+</body>
+</html>
